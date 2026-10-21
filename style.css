@@ -302,7 +302,7 @@ a:hover {
 .hero-content p {
   font-size: 1.125rem;
   color: var(--text-muted);
-  margin-bottom: 2.5rem;
+  margin: 0 auto 2.5rem auto;
   max-width: 600px;
 }
 
@@ -360,7 +360,8 @@ a:hover {
   padding: 6rem 2rem;
 }
 
-.projects h2 {
+.projects h2,
+.projects-header h2 {
   font-size: 2.5rem;
   margin-bottom: 1rem;
   text-align: center;
@@ -628,6 +629,10 @@ a:hover {
   padding: 1.5rem;
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: left;
 }
 
 .project-info h3 {
@@ -675,6 +680,7 @@ a:hover {
   align-items: center;
   gap: 0.5rem;
   color: var(--accent);
+  margin-top: auto;
 }
 
 .project-link span {
@@ -866,7 +872,7 @@ a:hover {
   max-width: 1200px;
 }
 
-.experience h2 {
+.experience > h2 {
   font-size: 2.5rem;
   margin-bottom: 3rem;
   text-align: center;
@@ -1088,6 +1094,9 @@ a:hover {
 @media (max-width: 899px) {
   .about-left .bio {
     margin: 0 auto 2rem auto;
+  }
+  .about-left .hud-section-title {
+    justify-content: center;
   }
 }
 
@@ -1686,7 +1695,9 @@ footer {
 .exp-details-header {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding-bottom: 1.5rem;
+  padding-right: 2.5rem;
   margin-bottom: 1.5rem;
+  text-align: left;
 }
 
 [data-theme="light"] .exp-details-header {
@@ -1698,6 +1709,7 @@ footer {
   font-size: 1.8rem;
   margin-bottom: 0.5rem;
   letter-spacing: -0.5px;
+  text-align: left;
 }
 
 .exp-details-header h3 {
@@ -1707,6 +1719,16 @@ footer {
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+.exp-details-header .date {
+  display: inline-block;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.75rem;
+  background: rgba(128, 128, 128, 0.1);
+  border-radius: 20px;
+  color: var(--text-muted);
+  border: 1px solid var(--glass-border);
 }
 
 .hud-section-title {
@@ -2627,6 +2649,12 @@ footer {
 .process-strip {
   border-radius: 20px;
   padding: 2.5rem 2rem;
+}
+
+.process-strip .hud-section-title {
+  justify-content: center;
+  text-align: center;
+  margin-top: 0;
 }
 
 .process-steps {
