@@ -1,37 +1,37 @@
 import { experiencesData, projectsData } from './data.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const classicBtn = document.getElementById('global-mode-classic');
-  const universeBtn = document.getElementById('global-mode-universe');
+  const openOrbitBtn = document.getElementById('open-orbit-map');
+  const exitOrbitBtn = document.getElementById('exit-orbit-map');
   const mainContent = document.getElementById('main-content');
   const universeOverlay = document.getElementById('universe-overlay');
   const celestialHud = document.getElementById('celestial-hud');
-  
-  if (!classicBtn || !universeBtn) return;
 
-  // Toggle Logic
-  classicBtn.addEventListener('click', () => {
-    classicBtn.classList.add('active');
-    universeBtn.classList.remove('active');
+  if (!openOrbitBtn || !universeOverlay) return;
+
+  function openOrbitMap() {
+    mainContent.style.display = 'none';
+    universeOverlay.style.display = 'block';
+    if (celestialHud) celestialHud.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    startAnimation(true);
+  }
+
+  function closeOrbitMap() {
     universeOverlay.style.display = 'none';
     if (celestialHud) celestialHud.style.display = 'none';
     mainContent.style.display = 'block';
     document.body.style.overflow = '';
-    const navLinks = document.getElementById('nav-links-container');
-    if (navLinks) navLinks.style.display = '';
     stopAnimation();
-  });
+  }
 
-  universeBtn.addEventListener('click', () => {
-    universeBtn.classList.add('active');
-    classicBtn.classList.remove('active');
-    mainContent.style.display = 'none';
-    universeOverlay.style.display = 'block';
-    if (celestialHud) celestialHud.style.display = 'flex';
-    document.body.style.overflow = 'hidden'; // prevent scrolling behind canvas
-    const navLinks = document.getElementById('nav-links-container');
-    if (navLinks) navLinks.style.display = 'none';
-    startAnimation();
+  openOrbitBtn.addEventListener('click', openOrbitMap);
+  exitOrbitBtn?.addEventListener('click', closeOrbitMap);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && universeOverlay.style.display === 'block') {
+      closeOrbitMap();
+    }
   });
 
   const universeData = {
@@ -148,10 +148,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------
   let stars = [];
   let links = []; // lines between stars
-  
+  let ambientStars = [];
+
+  function generateAmbientStars() {
+    ambientStars = [];
+    for (let i = 0; i < 90; i++) {
+      ambientStars.push({
+        x: (Math.random() - 0.5) * 2600,
+        y: (Math.random() - 0.5) * 1800,
+        r: Math.random() * 1.4 + 0.4,
+        alpha: Math.random() * 0.45 + 0.15
+      });
+    }
+  }
+
   function generateUniverse() {
     stars = [];
     links = [];
+    expStarsOnly = [];
+    generateAmbientStars();
     
     // 1. Massive Moon (About Me) detached from constellation
     const moon = {
@@ -350,6 +365,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Apply camera transform
     ctx.translate(camera.x, camera.y);
     ctx.scale(camera.zoom, camera.zoom);
+
+    // Subtle ambient starfield backdrop so celestial canvas always feels alive
+    ambientStars.forEach(as => {
+      ctx.fillStyle = `rgba(${starColor}, ${as.alpha})`;
+      ctx.beginPath();
+      ctx.arc(as.x, as.y, as.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
     
     let hoveredStar = null;
     const time = (Date.now() % 1000000) * 0.001;
@@ -580,10 +603,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         ctx.save();
-        ctx.fillStyle = `rgba(${baseColor}, 0.15)`;
+        ctx.fillStyle = `rgba(${baseColor}, 0.18)`;
+        ctx.strokeStyle = `rgba(${baseColor}, 0.55)`;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(star.x, star.y, cRadius, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
 
         ctx.shadowBlur = star.glow * (1 + star.hoverLerp);
         ctx.shadowColor = `rgba(${baseColor}, 0.8)`;
@@ -606,23 +632,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       ctx.shadowBlur = 0;
       
-      // Draw Label if zoomed in enough or hovered
-      if (isHovered || camera.zoom > 1.2 || star.type === 'moon') {
+      // Always label Experience nodes & the Moon, and label Projects on hover or zoom
+      if (isHovered || camera.zoom > 0.85 || star.type === 'moon' || star.type === 'experience') {
         if (star.type === 'moon') {
-          // No canvas text on hover; HTML tooltip handles it.
           const standardAlpha = 1 - star.hoverLerp;
           if (standardAlpha > 0.01) {
             ctx.fillStyle = `rgba(${baseColor}, ${standardAlpha})`;
-            ctx.font = `600 ${18 / camera.zoom}px Outfit, sans-serif`;
-            ctx.fillText('Engage the journey', star.x + cRadius + (10 / camera.zoom), star.y + (4 / camera.zoom));
+            ctx.font = `600 ${17 / camera.zoom}px Outfit, sans-serif`;
+            ctx.fillText('Engage the journey', star.x + cRadius + (12 / camera.zoom), star.y + (5 / camera.zoom));
           }
-        } else {
-          // Normal Project/Experience Label
-          if (star.data.title) {
-            ctx.font = `${14 / camera.zoom}px Outfit, sans-serif`;
-            ctx.fillStyle = `rgba(${baseColor}, 0.9)`;
-            ctx.fillText(star.data.title, star.x + cRadius + (10 / camera.zoom), star.y + (4 / camera.zoom));
-          }
+        } else if (star.data.title && (isHovered || star.type === 'experience' || camera.zoom > 1.15)) {
+          ctx.font = `${(star.type === 'experience' ? 13 : 11.5) / camera.zoom}px Outfit, sans-serif`;
+          ctx.fillStyle = `rgba(${baseColor}, ${star.type === 'experience' ? 0.92 : 0.78})`;
+          ctx.fillText(star.data.title, star.x + cRadius + (9 / camera.zoom), star.y + (4 / camera.zoom));
         }
       }
     });
@@ -1027,10 +1049,18 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(typeLine, 500);
   }
 
-  function startAnimation() {
-    if (!width) {
-      resize();
+  function startAnimation(resetView = false) {
+    resize();
+    if (!stars.length) {
       generateUniverse();
+    }
+    if (resetView) {
+      camera.x = width / 2;
+      camera.y = height / 2;
+      camera.zoom = 1;
+      targetCameraX = width / 2;
+      targetCameraY = height / 2;
+      targetZoom = 1;
     }
     if (!animationFrameId) {
       draw();

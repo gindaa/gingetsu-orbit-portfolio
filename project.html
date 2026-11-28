@@ -5,13 +5,22 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="view-transition" content="same-origin" />
-    <title>Gingetsu Orbit</title>
+    <title>Case Study — PT Gingetsu Orbit System</title>
+    <meta name="description" content="Production system architecture, key capabilities, and interface showcase engineered by PT Gingetsu Orbit System." />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Production Case Study — PT Gingetsu Orbit System" />
+    <meta property="og:description" content="Production system architecture, key capabilities, and interface showcase engineered by PT Gingetsu Orbit System." />
+    <meta property="og:image" content="https://gingetsuorbit.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://gingetsuorbit.id/og-image.png" />
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
-    
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-K0MLZSMZGB"></script>
     <script>
@@ -23,60 +32,93 @@
     </script>
   </head>
   <body>
-    <!-- Navigation -->
-    <nav class="navbar glass">
-      <div class="nav-content">
+    <!-- Compact Single-Row Navigation -->
+    <header class="navbar glass site-header project-nav">
+      <div class="nav-content header-inner">
         <a href="/" class="logo">GINGETSU ORBIT</a>
         <div class="nav-controls">
-          <a href="/" style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.9rem;">
-            <span>&larr;</span> Back to Home
+          <a href="/" class="back-home-link">
+            <span aria-hidden="true">&larr;</span>
+            <span>Back to Home</span>
           </a>
-          <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Theme">
             <svg id="moon-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="active"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
             <svg id="sun-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
           </button>
         </div>
       </div>
-    </nav>
+    </header>
 
     <!-- Project Details Content -->
     <main class="project-main">
-      <div class="glass" style="max-width: 800px; width: 90%; border-radius: 20px; overflow: hidden; padding-bottom: 2rem;">
-        <!-- Banner Image Placeholder -->
-        <div id="project-banner" style="width: 100%; height: 250px; display: flex; justify-content: center; align-items: center; background: var(--glass-border);">
-           <h2 id="banner-text" style="color: rgba(255,255,255,0.8); letter-spacing: 0.1em;">Loading...</h2>
+      <div class="glass project-card-shell">
+        <!-- Banner Image / Brand Backdrop -->
+        <div id="project-banner" class="project-banner">
+           <span id="banner-text" role="presentation" style="color: rgba(255,255,255,0.85); font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.1em;">Loading...</span>
         </div>
 
-        <div style="padding: 3rem 2rem;">
-          <h1 id="project-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">...</h1>
+        <div class="project-content-body">
+          <h1 id="project-title" style="font-size: clamp(1.9rem, 3.5vw, 2.65rem); margin-bottom: 0.5rem;">...</h1>
           <p id="project-subtitle" style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">...</p>
-          
-          <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 2.5rem; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); padding: 1.5rem 0;">
+
+          <div class="project-meta-strip">
             <div>
-              <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem;">Role</span>
+              <span class="project-meta-label">Role</span>
               <strong id="project-role">...</strong>
             </div>
             <div>
-              <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem;">Year</span>
+              <span class="project-meta-label">Year</span>
               <strong id="project-year">...</strong>
             </div>
             <div style="flex-grow: 1;" id="tech-stack-container">
-              <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Tech Stack</span>
-              <div id="project-tech" class="skills" style="gap: 0.5rem;">
-                 <!-- Filled by JS -->
-              </div>
+              <span class="project-meta-label" style="margin-bottom: 0.5rem;">Tech Stack</span>
+              <div id="project-tech" class="skills" style="gap: 0.5rem;"></div>
             </div>
           </div>
 
-          <div id="project-description" style="line-height: 1.8; color: var(--text-muted); margin-bottom: 3rem;">
-            ...
-          </div>
-          
-          <div id="architecture-section" style="display: none; margin-bottom: 3rem;">
-            <div id="architecture-toggle" style="display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; color: var(--text-muted); transition: color 0.4s ease;" onmouseover="this.style.color='var(--text-main)'" onmouseout="this.style.color='var(--text-muted)'">
-              <span id="architecture-toggle-icon" style="transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); font-size: 0.7rem;">&#9660;</span>
-              <span style="font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;">System Architecture</span>
+          <!-- Key Feature Highlights Matrix -->
+          <section id="highlights-section" class="highlights-section" style="display: none;">
+            <div class="section-eyebrow">CAPABILITY MATRIX // KEY FEATURES</div>
+            <div id="project-highlights" class="highlights-grid"></div>
+          </section>
+
+          <!-- Interactive Unique Features Showcase -->
+          <section id="feature-showcase-section" class="feature-showcase-section" style="display: none;">
+            <div class="feature-showcase-header">
+              <div class="section-eyebrow">UNIQUE CAPABILITIES // INTERACTIVE FEATURE SHOWCASE</div>
+              <h2 class="showcase-heading">Inside the Engine</h2>
+              <p class="feature-showcase-subtitle">Explore the specialized F&amp;B modules engineered inside this platform&mdash;interact with the live previews below.</p>
             </div>
+            <div id="feature-tablist" class="feature-tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Platform unique feature modules"></div>
+            <div id="feature-panels" class="feature-panels"></div>
+          </section>
+
+          <!-- Product Interface Showcase Carousel -->
+          <section id="showcase-section" class="showcase-section" aria-roledescription="carousel" aria-label="Product Interface Showcase" style="display: none;">
+            <div class="showcase-header">
+              <div>
+                <div class="section-eyebrow">LIVE INTERFACE // PRODUCT SHOWCASE</div>
+                <h2 class="showcase-heading">Interface &amp; Workflow Preview</h2>
+              </div>
+              <div class="showcase-controls">
+                <span id="showcase-counter" class="showcase-counter" aria-hidden="true">01 / 01</span>
+                <button type="button" id="showcase-prev" class="showcase-nav-btn" data-direction="previous" aria-label="Previous screenshot">&larr;</button>
+                <button type="button" id="showcase-next" class="showcase-nav-btn" data-direction="next" aria-label="Next screenshot">&rarr;</button>
+              </div>
+            </div>
+
+            <div id="showcase-track" class="showcase-track" tabindex="0" role="group" aria-label="Screenshots"></div>
+            <p id="showcase-status" class="visually-hidden" role="status" aria-live="polite"></p>
+            <nav id="showcase-markers" class="showcase-markers" aria-label="Choose a screenshot"></nav>
+          </section>
+
+          <div id="project-description" style="line-height: 1.8; color: var(--text-muted); margin-bottom: 3rem;">...</div>
+
+          <div id="architecture-section" style="display: none; margin-bottom: 3rem;">
+            <button type="button" id="architecture-toggle" class="architecture-toggle-btn">
+              <span id="architecture-toggle-icon" style="transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); font-size: 0.7rem;" aria-hidden="true">&#9660;</span>
+              <span style="font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;">System Architecture</span>
+            </button>
             <div id="architecture-wrapper" style="display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease; opacity: 1;">
               <div style="overflow: hidden;">
                 <div id="project-architecture" class="architecture-diagram" style="margin-top: 1.5rem; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); transform: translateY(0);"></div>
@@ -85,23 +127,21 @@
           </div>
 
           <div id="tags-container" style="margin-bottom: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--glass-border);">
-            <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Project Domains & Tags</span>
-            <div id="project-tags" class="tags" style="gap: 0.5rem; justify-content: flex-start; margin-top: 0;">
-               <!-- Filled by JS -->
-            </div>
+            <span style="display: block; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Project Domains &amp; Tags</span>
+            <div id="project-tags" class="tags" style="gap: 0.5rem; justify-content: flex-start; margin-top: 0;"></div>
           </div>
 
           <div id="project-links-container" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
-            <a href="#" id="project-live-link" target="_blank" class="btn primary-btn" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <a href="#work" id="project-live-link" target="_blank" rel="noopener noreferrer" class="btn primary-btn" style="display: none; align-items: center; gap: 0.5rem;">
               <span id="project-live-link-text">Visit Live Site</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
                 <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
             </a>
-            <a href="#" id="project-playstore-link" target="_blank" class="app-store-btn" aria-label="Google Play Store">
-              <svg width="24" height="24" viewBox="0 0 466 511.98" class="play-store-svg">
+            <a href="#work" id="project-playstore-link" target="_blank" rel="noopener noreferrer" class="app-store-btn" aria-label="Google Play Store">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 466 511.98" class="play-store-svg">
                 <g fill-rule="nonzero">
                   <path class="play-red" d="M199.9 237.8 1.4 470.17c7.22 24.57 30.16 41.81 55.8 41.81 11.16 0 20.93-2.79 29.3-8.37l244.16-139.46L199.9 237.8z"/>
                   <path class="play-yellow" d="m433.91 205.1-104.65-60-111.61 110.22 113.01 108.83 104.64-58.6c18.14-9.77 30.7-29.3 30.7-50.23-1.4-20.93-13.95-40.46-32.09-50.22z"/>
@@ -110,8 +150,8 @@
                 </g>
               </svg>
             </a>
-            <a href="#" id="project-ios-link" target="_blank" class="app-store-btn" aria-label="Apple App Store">
-              <svg width="24" height="24" viewBox="0 0 384 512" fill="currentColor" class="apple-svg">
+            <a href="#work" id="project-ios-link" target="_blank" rel="noopener noreferrer" class="app-store-btn" aria-label="Apple App Store">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 384 512" fill="currentColor" class="apple-svg">
                 <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
               </svg>
             </a>
@@ -128,8 +168,33 @@
       <p>&copy; 2026 PT Gingetsu Orbit System. All rights reserved.</p>
     </footer>
 
+    <!-- Native Top-Layer Screenshot Lightbox -->
+    <dialog id="screenshot-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox-shell">
+        <header class="lightbox-header">
+          <div class="lightbox-meta">
+            <span id="lightbox-badge" class="showcase-badge"></span>
+            <h1 id="lightbox-title" class="lightbox-title"></h1>
+          </div>
+          <div class="lightbox-header-actions">
+            <span id="lightbox-counter" class="lightbox-counter"></span>
+            <form method="dialog">
+              <button type="submit" class="lightbox-close-btn" aria-label="Close full-screen preview" autofocus>&times;</button>
+            </form>
+          </div>
+        </header>
+        <div class="lightbox-stage">
+          <button type="button" id="lightbox-prev" class="lightbox-nav-btn" aria-label="Previous screenshot">&larr;</button>
+          <figure class="lightbox-figure">
+            <img id="lightbox-img" src="" alt="" />
+            <figcaption id="lightbox-caption"></figcaption>
+          </figure>
+          <button type="button" id="lightbox-next" class="lightbox-nav-btn" aria-label="Next screenshot">&rarr;</button>
+        </div>
+      </div>
+    </dialog>
+
     <script type="module" src="/project.js"></script>
-    <script type="module" src="/transition.js"></script>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

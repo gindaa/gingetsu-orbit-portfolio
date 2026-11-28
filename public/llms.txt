@@ -1,0 +1,29 @@
+# PT Gingetsu Orbit System
+
+> Custom ERP, Offline-First POS, LegalTech, and Enterprise Mobile Engineering (iOS Swift & Android Kotlin) led by Principal Architect Baginda Praka Ginting.
+
+## Company Overview
+- Legal Entity: PT Gingetsu Orbit System (Indonesian Incorporated B2B Software Engineering Studio — SPK/PKS, Mutual NDA, NPWP Badan / Faktur).
+- Founder & Principal Architect: Baginda Praka Ginting (7+ years enterprise & fintech leadership, former Mobile Team Lead at PT. Pegadaian).
+- Service Areas: Medan, Jakarta / Jawa, and nationwide across Indonesia (plus remote international engagements).
+- Direct Contact: WhatsApp +62 877-4847-6477 | Email gin@gingetsuorbit.id | Website https://gingetsuorbit.id
+
+## Engagement Tiers
+- Tier 01 — Rapid Deployment (2-4 Weeks, starting from Rp 15 Jt): Digital Storefront, Scan-to-Pay QRIS table ordering, and 24/7 VIP booking engines.
+- Tier 02 — Operations & Custom ERP (6-12 Weeks, Custom Proposal · License or Full IP): Bespoke ERP ledgers, partner fee-splits, 100% offline-first POS (PouchDB Outbox + PostgreSQL 16 + SSE), Kitchen Display Systems (KDS), and HR payroll.
+- Tier 03 — Enterprise Scale (Dedicated Pod / Monthly Retainer): Native iOS (Swift) & Android (Kotlin) engineering, fintech security (SSL Pinning, Biometrics, Root/Jailbreak defense), 99%+ crash-free SLA, and Go / Spring Boot microservices.
+
+## Production Case Studies
+- OrionOrbit (`/project.html?id=alpha`): Multi-Tenant F&B ERP, Offline-First POS, Auto Recipe HPP, 38-Province Price Audit, and KDS.
+- Aegis Meridian (`/project.html?id=aegis`): Corporate Law Firm Practice Management ERP, Matter Tracker, and Partner Fee-Share Accounting.
+- Parallax Vault (`/project.html?id=parallaxvault`): Construction, Field Operations & Project Finance ERP featuring Delta MC Progressive Billing, Need-to-Know RBAC, Adaptive Ringkas/Detail Modes, and Offline IndexedDB v2 Field PWA.
+- Tommy Sinulingga Law Firm (`/project.html?id=tommysinulingga`): Bilingual (ID/EN) Corporate Legal Portal with 16-pillar practice explorer, command-palette search, 25-member directory, and media archive.
+- D'Boss Coffee (`/project.html?id=dboss`): Automated QRIS Table Ordering and Live POS Sync.
+- Tifa Kafe (`/project.html?id=tifakafe`): 24/7 VIP Room Reservation Engine & Spatial Hospitality Storefront.
+- Pegadaian Digital Syariah (`/project.html?id=pegadaian`): National Sharia Fintech Mobile Modernization (99%+ crash-free, -40% defects).
+- Agen Pegadaian Syariah (`/project.html?id=agen_pegadaian`): Nationwide Branchless B2B Agent Platform.
+- Tring! by Pegadaian (`/project.html?id=triing`): High-Retention Financial Super-App (Swift & Kotlin).
+- BabyScheduler (`/project.html?id=babyscheduler`): Consumer Health & Infant Routine Analytics PWA (React, TypeScript, Supabase).
+- Soil Tracker (`/project.html?id=soiltracker`): AgriTech Field & Fleet Telemetry Platform.
+- Studious (`/project.html?id=studious`): Campus Operations ERP & Mobile Student Information System.
+- SmartTB (`/project.html?id=smarttb`): Offline-First Public Health Field Telemetry for Nias Regency.
